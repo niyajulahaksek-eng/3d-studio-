@@ -1,20 +1,28 @@
-# Sketchfab source selected for the road-scene project
+# Selected car asset
 
 **Model:** Vintage Car by Uğur Yakışık  
 **Sketchfab page:** https://sketchfab.com/3d-models/ca762cb927fe4271973ab6a7f32813cd  
-**License:** CC BY 4.0 — include attribution in the final video description/credits.  
-**Format:** Download as glTF (the existing downloader uses Sketchfab's official Download API).
+**Model UID:** `ca762cb927fe4271973ab6a7f32813cd`  
+**License metadata:** CC BY 4.0 is listed for this asset in the paprika3d public car catalogue. Keep the author/source credit in the final video description.  
+**Format requested:** Sketchfab glTF archive, including linked geometry buffers and textures where supplied.
 
-The model source is recorded here so the project always uses the same asset. Sketchfab's official Download API requires an account token and only returns models whose authors enabled downloads. Never paste the token into chat or commit it to the repository; keep it in a Codespaces secret/environment variable named `SKETCHFAB_TOKEN`.
+Important: the public catalogue metadata confirms the model identity and listed license, but it does not prove that Sketchfab's Download API currently returns a glTF archive for this account. The pipeline below checks that live. If the author has not enabled downloads, the API will stop with an error; it will not bypass that restriction.
 
-From the repository root, once the token is available:
+## Run the complete pipeline
+
+The repository now includes `scripts/download_and_build.sh`. It performs the following in one run:
+1. Requests the model's official Sketchfab glTF download.
+2. Extracts the archive into `models/` (including supplied textures).
+3. Finds the `.gltf` or `.glb` file.
+4. Imports it into Blender and creates the parked-car night-street scene.
+5. Saves `renders/road_scene.blend` and `renders/road_preview.png`.
+
+Sketchfab requires an authenticated account for its Download API. Keep your access token private: configure it as a Codespaces secret/environment variable named `SKETCHFAB_TOKEN`. Never paste it into chat or commit it to this repository.
+
+From the repository root, run:
+
 ```bash
-python3 scripts/download_sketchfab.py https://sketchfab.com/3d-models/ca762cb927fe4271973ab6a7f32813cd models
+bash scripts/download_and_build.sh
 ```
 
-Then locate the downloaded `.gltf` file and build the safe parked-car cinematic street scene:
-```bash
-blender -b -P scripts/build_scene.py -- --model models/<download-folder>/<model-file>.gltf --out renders/road_scene.blend --preview renders/road_preview.png
-```
-
-This project scene is a parked-car cinematic environment with camera orbit animation. It does not recreate a vehicle impact, gas-cylinder accident, fire, or explosion.
+The script expects Blender to already be available on PATH in the Codespace. It does not reinstall Blender. The scene is a parked-car cinematic showcase with an animated camera orbit; it does not create an impact, fire, or explosion.
