@@ -222,6 +222,9 @@ sc.node_tree.links.new(glare.outputs["Image"], comp.inputs["Image"])
 
 sc.frame_set(1)
 sc.render.image_settings.file_format = "PNG"
+# Pack downloaded glTF textures/images into the .blend before the temporary
+# download directory is removed by the API downloader.
+bpy.ops.file.pack_all()
 os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(a.out))
 print("Saved Blender scene:", a.out)
