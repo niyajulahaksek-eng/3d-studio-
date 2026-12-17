@@ -1,0 +1,46 @@
+name: Download Sketchfab model and render preview
+
+on:
+  workflow_dispatch:
+    inputs:
+      model_url:
+        description: "Sketchfab model URL (or 32-character id)"
+        required: true
+      samples:
+        description: "Render samples"
+        default: "48"
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Blender (bpy) and requests
+        run: pip install bpy requests
+      - name: Download model from Sketchfab
+        env:
+          SKETCHFAB_TOKEN: ${{ secrets.SKETCHFAB_TOKEN }}
+        run: python3 scripts/download_sketchfab.py "${{ inputs.model_url }}" models
+      - name: Render preview
+        run: |
+          f=$(find models -name '*.gltf' -o -name '*.glb' | head -n 1)
+          echo "Using $f"
+          mkdir -p previews
+          python3 scripts/preview_model.py "$f" previews/model_preview.png --samples ${{ inputs.samples }}
+      - name: Save results to the repository
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add models previews
+          git commit -m "Add model and preview from workflow" || echo "nothing to commit"
+          git push
+      - uses: actions/upload-artifact@v4
+        with:
+          name: model-preview
+          path: previews/model_preview.png
