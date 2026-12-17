@@ -1,28 +1,25 @@
-# Selected car asset
+# CGTrader car model workflow
 
-**Model:** Vintage Car by Uğur Yakışık  
-**Sketchfab page:** https://sketchfab.com/3d-models/ca762cb927fe4271973ab6a7f32813cd  
-**Model UID:** `ca762cb927fe4271973ab6a7f32813cd`  
-**License metadata:** CC BY 4.0 is listed for this asset in the paprika3d public car catalogue. Keep the author/source credit in the final video description.  
-**Format requested:** Sketchfab glTF archive, including linked geometry buffers and textures where supplied.
+**Model source:** [CGTrader free 3D models](https://www.cgtrader.com/3d-models?free=1)  
+Use the Free filter and choose a car/vehicle model that offers a downloadable **GLB or glTF** file (or a ZIP containing one).
 
-Important: the public catalogue metadata confirms the model identity and listed license, but it does not prove that Sketchfab's Download API currently returns a glTF archive for this account. The pipeline below checks that live. If the author has not enabled downloads, the API will stop with an error; it will not bypass that restriction.
+## Important: one manual download is required
 
-## Run the complete pipeline
+CGTrader's free-download flow is performed on its website and may require an account, a preparation wait, and is subject to free-download limits. There is no public download API in this project. The repository therefore does not automate CGTrader downloads or bypass its website flow.
 
-The repository now includes `scripts/download_and_build.sh`. It performs the following in one run:
-1. Requests the model's official Sketchfab glTF download.
-2. Extracts the archive into `models/` (including supplied textures).
-3. Finds the `.gltf` or `.glb` file.
-4. Imports it into Blender and creates the parked-car night-street scene.
-5. Saves `renders/road_scene.blend` and `renders/road_preview.png`.
-
-Sketchfab requires an authenticated account for its Download API. Keep your access token private: configure it as a Codespaces secret/environment variable named `SKETCHFAB_TOKEN`. Never paste it into chat or commit it to this repository.
-
-From the repository root, run:
+1. Open the CGTrader free-model page above in your browser.
+2. Choose a free car/vehicle model and check its file formats and license.
+3. Use the site's own Free download flow to download the model.
+4. In Codespaces, upload the downloaded ZIP, GLB, or GLTF into `models/inbox/`. If the download is a ZIP, the script extracts it.
+5. From the repository root, run:
 
 ```bash
 bash scripts/download_and_build.sh
 ```
 
-The script expects Blender to already be available on PATH in the Codespace. It does not reinstall Blender. The scene is a parked-car cinematic showcase with an animated camera orbit; it does not create an impact, fire, or explosion.
+The script finds the GLB/glTF, imports it into Blender, builds the parked-car night-street scene with lighting and an animated camera orbit, and saves:
+
+- `renders/road_scene.blend`
+- `renders/road_preview.png`
+
+Blender must already be available on PATH in the Codespace. The scene is a safe parked-car showcase; it does not simulate crashes, fire, or explosions. Check the individual model's license and keep any required creator credit.
