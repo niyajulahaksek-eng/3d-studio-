@@ -88,10 +88,9 @@ cam.rotation_euler = (Vector((0, 0, 1.0)) - cam.location).to_track_quat("-Z", "Y
 # ---------- output ----------
 if a.turntable > 0:
     sc.frame_start, sc.frame_end = 1, a.turntable
+    bpy.context.preferences.edit.keyframe_new_interpolation_type = "LINEAR"
     cube.rotation_euler[2] = 0; cube.keyframe_insert("rotation_euler", frame=1)
     cube.rotation_euler[2] = math.radians(360); cube.keyframe_insert("rotation_euler", frame=a.turntable + 1)
-    for fc in cube.animation_data.action.fcurves:
-        for k in fc.keyframe_points: k.interpolation = "LINEAR"
     sc.render.fps = 24
     sc.render.image_settings.file_format = "FFMPEG"
     sc.render.ffmpeg.format = "MPEG4"; sc.render.ffmpeg.codec = "H264"
