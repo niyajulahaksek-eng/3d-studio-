@@ -25,8 +25,8 @@ jobs:
         run: pip install bpy requests
       - name: Download model from Sketchfab
         env:
-          SKETCHFAB_TOKEN: ${{ secrets.SKETCHFAB_TOKEN }}
-        run: python3 scripts/download_sketchfab.py "${{ inputs.model_url }}" models
+          SKETCHFAB_ACCESS_TOKEN: ${{ secrets.SKETCHFAB_ACCESS_TOKEN }}
+        run: python3 scripts/sketchfab_get.py "${{ inputs.model_url }}" models
       - name: Render preview
         run: |
           f=$(find models -name '*.gltf' -o -name '*.glb' | head -n 1)
