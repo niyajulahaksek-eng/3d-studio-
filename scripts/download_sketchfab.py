@@ -133,11 +133,14 @@ def main():
 
         # Keep a visible record of the source and license; the downloaded archive is removed.
         Path("renders").mkdir(exist_ok=True)
-        (Path("renders") / "MODEL_ATTRIBUTION.txt").write_text(
-            f"Model: {model['name']}\\nCreator: {model['credit']}\\nLicense: {model['license']}\\nSource: {model['url']}\\n",
-            encoding="utf-8",
+        attribution = (
+            f"Model: {model['name']}" + chr(10)
+            + f"Creator: {model['credit']}" + chr(10)
+            + f"License: {model['license']}" + chr(10)
+            + f"Source: {model['url']}" + chr(10)
         )
-        print("\\nSUCCESS")
+        (Path("renders") / "MODEL_ATTRIBUTION.txt").write_text(attribution, encoding="utf-8")
+        print(chr(10) + "SUCCESS")
         print("Blender project: renders/road_scene.blend")
         print("Preview image:   renders/road_preview.png")
         print("Temporary model archive and extracted files were deleted to save Codespaces storage.")
