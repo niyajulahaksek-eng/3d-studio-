@@ -1,4 +1,4 @@
-"""Build a cinematic night-city showcase around a downloaded CGTrader vehicle.
+"""Build a cinematic night-city showcase around a downloaded Sketchfab vehicle.
 
 Run from repository root:
   blender -b -P scripts/build_scene.py -- --model models/inbox/<vehicle>.glb --out renders/road_scene.blend --preview renders/road_preview.png
@@ -101,7 +101,7 @@ def cube(name, loc, scale, mat, bevel=0.0):
 # Import complete downloaded glTF/GLB with supplied materials and textures.
 ext = os.path.splitext(a.model)[1].lower()
 if ext not in (".glb", ".gltf"):
-    raise SystemExit("Use the CGTrader .glb or .gltf download for this pipeline.")
+    raise SystemExit("Use the Sketchfab .glb or .gltf download for this pipeline.")
 bpy.ops.import_scene.gltf(filepath=os.path.abspath(a.model))
 vehicle = [o for o in sc.objects if o.type == "MESH"]
 if not vehicle:
