@@ -1,35 +1,49 @@
-# Selected CGTrader vehicle and scene plan
+# Sketchfab vehicle choices and scene plan
 
-## Main vehicle
-**Selected model:** Range Rover Sport 2018 — CGTrader free 3D model  
-**Model page:** https://www.cgtrader.com/free-3d-models/car/luxury-car/range-rover-sport-2018-6caa7940-daea-4be7-954a-3340c35dad09  
-**Verified on the public listing:** Free; formats listed as Blender, FBX and GLB; exterior-only model. The description recommends GLB where FBX material transmission has import issues.  
-**License shown on page:** Royalty Free License (no AI). Read the current CGTrader license and creator terms before publishing or redistributing the asset.
+The project now uses the **Sketchfab Download API**. It no longer uses CGTrader.
 
-Download the **GLB** format from the CGTrader page using its normal website download flow. No CGTrader API token is used by this project. The actual file is not stored in this GitHub repository yet.
+## Five curated downloadable vehicles
 
-## Scene art direction
-- Blue-hour / deep navy night sky using Blender's Nishita sky shader.
-- Wet dark asphalt boulevard with subtle roughness variation and reflective lane markings.
-- Restrained modern city silhouettes with sparse cyan and warm amber windows.
-- Warm street lamps, cyan/teal rim lighting and soft amber key light.
-- Real downloaded vehicle remains the hero object; no extra placeholder car is generated.
-- Smooth 6-second camera orbit around the parked vehicle.
-- Cycles CPU render, denoising, AgX, subtle compositor bloom.
-- No crash, impact, fire, or explosion simulation.
+These are five free Sketchfab vehicle listings with a visible Download 3D Model option when checked. The API will still verify current download permission at runtime.
 
-## Put the downloaded model into Codespaces
-1. Download the GLB from the CGTrader model page.
-2. In the repository, create `models/inbox/` if it does not exist.
-3. Upload the downloaded `.glb` file there. A ZIP containing a GLB is also accepted.
-4. From the repository root, run:
+| Choice | Model | Creator | License | Notes |
+|---|---|---|---|---|
+| 1 | [1975 Porsche 911 (930) Turbo](https://sketchfab.com/3d-models/free-1975-porsche-911-930-turbo-8568d9d14a994b9cae59499f0dbed21e) | Lionsharp Studios | CC BY | Mid-poly hero car; credit required |
+| 2 | [1995 Fiat Punto GT](https://sketchfab.com/3d-models/free-1995-fiat-punto-gt-48db6facb4b64e99b60f36b8c01185e1) | Lionsharp Studios | CC BY | Compact, relatively light model |
+| 3 | [GMC Motorhome reimagined low poly](https://sketchfab.com/3d-models/free-gmc-motorhome-reimagined-low-poly-6hiH0iyDqXqtdD9wbqSbyLLhKmz) | Lionsharp Studios | CC BY | 43.4k triangles; older/pre-PBR textures may need tweaking |
+| 4 | [Merc Hovercar](https://sketchfab.com/3d-models/free-merc-hovercar-oFfjKlslHqXgtKdKqEtpffmSv6h) | Lionsharp Studios | CC BY-SA | Futuristic option; 34.5k triangles |
+| 5 | [Porsche 911 Carrera 4S](https://sketchfab.com/3d-models/free-porsche-911-carrera-4s-d01b254483794de3819786d93e0e1ebf) | Lionsharp Studios | CC BY-SA | Detailed model; 652.8k triangles |
+
+**License note:** CC BY requires attribution. CC BY-SA requires attribution and ShareAlike for adaptations. Check the live listing/license before publishing a final video or distributing a .blend. The vehicle designs may also be protected trademarks/designs.
+
+## How authentication works
+
+Sketchfab's Download API requires a **user OAuth access token**, not merely a public model URL. The user must be authenticated with Sketchfab and authorize the app. Sketchfab's app registration process may require requesting Client ID/Client Secret from Sketchfab.
+
+- Official Download API: https://sketchfab.com/developers/download-api
+- Download workflow: https://sketchfab.com/developers/download-api/downloading-models
+- OAuth setup: https://sketchfab.com/developers/oauth
+
+Store the resulting user access token in GitHub Codespaces Secrets as:
+
+`SKETCHFAB_ACCESS_TOKEN`
+
+Never put the token in a source file, commit, or chat message.
+
+## Download and import
+
+The script asks Sketchfab for a short-lived glTF archive URL, downloads the ZIP to a temporary directory, extracts the glTF/GLB, runs Blender in background mode to import it, and then deletes the temporary download to avoid filling the repository/Codespaces workspace.
+
+From the repository root:
 
 ```bash
-bash scripts/download_and_build.sh
+bash scripts/download_and_build.sh --list
+bash scripts/download_and_build.sh 1
 ```
 
-The pipeline imports the model and creates:
+Choose 1-5. Output:
 - `renders/road_scene.blend`
 - `renders/road_preview.png`
+- `renders/MODEL_ATTRIBUTION.txt`
 
-Blender must already be available on PATH in the Codespace. The import/render pipeline has not yet been executed in the user's Codespace, so the resulting file still needs to be generated and checked there.
+Only one selected model is downloaded per run. Blender must already be installed and available on PATH. The assistant can edit repository source files, but cannot run the user's Codespaces terminal; the first real download/import/render still needs to be run there and verified.
